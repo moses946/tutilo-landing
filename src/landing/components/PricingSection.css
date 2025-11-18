@@ -1,0 +1,194 @@
+.pricing-section {
+  position: relative;
+  background: white;
+  padding: 4rem 8rem 6rem;
+  width: 100%;
+  overflow-x: hidden;
+  z-index: 1;
+}
+
+.pricing-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ✅ Added title styling */
+.pricing-title {
+  text-align: center;
+  font-size: 350%;
+  font-weight: 600;
+  color: #003049;
+  margin-bottom: 3rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.pricing-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid #003049;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+}
+
+.plan-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.plan-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #003049;
+  margin-bottom: 1rem;
+}
+
+.plan-price {
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #003049;
+}
+
+.period {
+  font-size: 1rem;
+  color: #64748b;
+  margin-left: 0.5rem;
+}
+
+.plan-description {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.plan-features {
+  margin-bottom: 2rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.checkmark {
+  color: #56A5C2;
+  font-weight: bold;
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.feature-text {
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.plan-button {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid;
+}
+
+.plan-button.filled {
+  background: #003049;
+  color: white;
+  border-color: #003049;
+}
+.plan-button.disabled{
+  background: #c7d0e1;
+  color: #6b7280;
+  border-color: #c7d0e1;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.plan-button.filled:hover {
+  background: white;
+  border-color: #003049;
+  color: #003049;
+  transform: translateY(-2px);
+}
+
+.plan-button.outline {
+  background: transparent;
+  color: #003049;
+  border-color: #003049;
+}
+
+.plan-button.outline:hover {
+  background: #003049;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .pricing-section {
+    padding: 3rem 0;
+  }
+  
+  .pricing-container {
+    padding: 0 1rem;
+  }
+
+  .pricing-title {
+    font-size: 2.25rem;
+    text-align: center;
+  }
+  
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .pricing-card {
+    padding: 1.5rem;
+  }
+  
+  .price {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing-section {
+    padding: 2rem 0;
+  }
+
+  .pricing-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .pricing-card {
+    padding: 1.25rem;
+  }
+  
+  .plan-name {
+    font-size: 1.25rem;
+  }
+  
+  .price {
+    font-size: 1.75rem;
+  }
+}

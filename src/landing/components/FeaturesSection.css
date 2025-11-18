@@ -1,0 +1,114 @@
+.features-section {
+  /* background: #f4f9ff; */
+  padding: 4rem 2rem 4rem;
+  width: 100%;
+  overflow-x: hidden;
+  /* Background image is set inline in JSX for better Vite compatibility */
+}
+
+.features-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.features-title {
+  text-align: center;
+  font-size: 350%;
+  font-weight: 600;
+  color: #003049;
+  margin-bottom: 4rem;
+}
+
+/* 2x2 GRID LAYOUT */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem 8rem;
+  justify-content: center;
+  align-items: start;
+}
+
+.feature-card {
+  position: relative;
+  background: #EAF6FF;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 3.5rem 2rem 2.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.feature-pin {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.feature-pin img {
+  width: 50px;
+  height: auto;
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.feature-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #003049;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #003049;
+  border-radius: 2rem;
+  white-space: nowrap;
+}
+
+.feature-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  text-align: center;
+  max-width: 320px;
+}
+
+/* QUOTE BACKGROUND SECTION */
+.quote-bg {
+  background: #a7d1e3; /* soft blue background */
+  padding: 3rem 1rem;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.quote-text {
+  font-size: 3rem;
+  font-weight: 300;
+  color: #003049;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+   .quote-text {
+    font-size: 2rem;
+  }
+}
