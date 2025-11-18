@@ -3,10 +3,10 @@ import tutiloLogo from '../../assets/tutilo-logo.png'
 import './Footer.css'
 
 const Footer = () => {
-  const EARLY_ACCESS_MAILTO = 'mailto:Tutilo25@gmail.com?subject=Early%20Access%20Request'
+  const WAITLIST_SECTION_ID = 'waitlist-form'
 
-  const handleContact = () => {
-    window.location.href = EARLY_ACCESS_MAILTO
+  const handleScrollToForm = () => {
+    document.getElementById(WAITLIST_SECTION_ID)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   const handleLogoClick = () => {
@@ -22,15 +22,37 @@ const Footer = () => {
         </div>
         
         <div className="footer-content">
-          {/* Newsletter Signup Column */}
-          <div className="footer-column">
-            <h3 className="footer-title">Sign up to our newsletter</h3>
+          {/* Waitlist Column */}
+          <div className="footer-column" id={WAITLIST_SECTION_ID}>
+            <h3 className="footer-title">Join the waitlist</h3>
             <p className="subscription-message info">
-              Newsletter sign-ups are paused while we finish early access. Reach out below to get updates.
+              Early access is invitation-only. Drop your info below and we’ll reach out when new seats open.
             </p>
-            <button type="button" className="subscribe-btn" onClick={handleContact}>
-              Join Waitlist
-            </button>
+            <form className="newsletter-form" onSubmit={(event) => event.preventDefault()}>
+              <input
+                name="name"
+                type="text"
+                placeholder="Full name"
+                className="email-input"
+                required
+              />
+              <input
+                name="email"
+                type="email"
+                placeholder="Email address"
+                className="email-input"
+                required
+              />
+              <textarea
+                name="goal"
+                placeholder="What would you like to achieve with Tutilo?"
+                className="waitlist-textarea"
+                rows={4}
+              />
+              <button type="submit" className="subscribe-btn" disabled>
+                Join Waitlist (coming soon)
+              </button>
+            </form>
           </div>
 
           {/* Get in Touch Column */}
@@ -62,8 +84,8 @@ const Footer = () => {
             <div className="quick-links">
               <a href="#" className="quick-link">Blog</a>
               <a href="#" className="quick-link">Our mission</a>
-              <button onClick={handleContact} className="quick-link login-link">
-                Contact us
+              <button onClick={handleScrollToForm} className="quick-link login-link">
+                Scroll to waitlist form
               </button>
             </div>
           </div>

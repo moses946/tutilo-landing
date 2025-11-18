@@ -4,7 +4,7 @@ import './Header.css'
 
 const Header = () => {
   const [activeLink, setActiveLink] = useState('home')
-  const EARLY_ACCESS_MAILTO = 'mailto:Tutilo25@gmail.com?subject=Early%20Access%20Request'
+  const EARLY_ACCESS_MAILTO = 'mailto:Tutilo25@gmail.com'
   
   // Detect scroll position and update active link
   useEffect(() => {

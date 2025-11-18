@@ -3,8 +3,8 @@ import './PricingSection.css'
 import howItWorksBg from "../../assets/How it works background image.png"
 
 const PricingSection = () => {
-  const handleContactClick = () => {
-    window.location.href = 'mailto:Tutilo25@gmail.com?subject=Early%20Access%20Request'
+  const scrollToWaitlist = () => {
+    document.getElementById('waitlist-form')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   const plans = [
@@ -13,7 +13,7 @@ const PricingSection = () => {
       price: 'Ksh.0',
       period: 'Per month',
       description: 'Perfect for getting started with AI-powered learning',
-      buttonText: 'Try for Free',
+      buttonText: 'Join waitlist',
       buttonStyle: 'outline',
       features: [
         'Cheaper AI Model',
@@ -24,14 +24,14 @@ const PricingSection = () => {
         'Flashcards for active recall',
         'Quizzes to test and reinforce your knowledge'
       ],
-      onButtonClick: handleContactClick
+      onButtonClick: scrollToWaitlist
     },
     {
       name: 'Plus',
       price: 'Ksh.500',
       period: 'Per month',
       description: 'Ideal for students and professionals',
-      buttonText: 'Pay for plus',
+      buttonText: 'Join waitlist',
       buttonStyle: 'filled',
       features: [
         'URL Source Support',
@@ -42,15 +42,15 @@ const PricingSection = () => {
         'Multimodal Summaries — Learn through text, video, or audio',
         'Feynman Mode'
       ],
-      onButtonClick: handleContactClick
+      onButtonClick: scrollToWaitlist
     },
     {
       name: 'Pro',
       price: 'Ksh.1000',
       period: 'Per month',
       description: 'For power users and educators',
-      buttonText: 'Coming soon',
-      buttonStyle: 'disabled',
+      buttonText: 'Join waitlist',
+      buttonStyle: 'outline',
       features: [
         'Everything in Plus',
         'Custom learning paths',
@@ -59,7 +59,7 @@ const PricingSection = () => {
         'API access',
         'Dedicated support'
       ],
-      onButtonClick: handleContactClick
+      onButtonClick: scrollToWaitlist
     }
   ]
 

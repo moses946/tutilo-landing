@@ -88,6 +88,28 @@
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
+.waitlist-textarea {
+  width: 100%;
+  background: #f5f5dc;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  color: #374151;
+  resize: vertical;
+  min-height: 140px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.waitlist-textarea::placeholder {
+  color: #6b7280;
+}
+
+.waitlist-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
 .subscribe-btn {
   background: #3b82f6;
   color: white;

@@ -2,8 +2,8 @@ import React from 'react'
 import './HeroSection.css'
 
 const HeroSection = () => {
-  const handleContactClick = () => {
-    window.location.href = 'mailto:Tutilo25@gmail.com?subject=Early%20Access%20Request'
+  const scrollToWaitlist = () => {
+    document.getElementById('waitlist-form')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -21,11 +21,8 @@ const HeroSection = () => {
         <h1 className="hero-title">
           An AI-powered co-pilot that adapts to your goals, pace, and style of learning.
         </h1>
-        <button 
-          className="hero-cta"
-          onClick={handleContactClick}
-        >
-          TRY IT FOR FREE
+        <button className="hero-cta" onClick={scrollToWaitlist}>
+          JOIN THE WAITLIST
         </button>
       </div>
       
