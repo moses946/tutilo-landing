@@ -5,23 +5,25 @@
   top: 0;
   z-index: 100;
   width: 100%;
-  overflow-x: hidden;
 }
 
 .header-container {
   display: flex;
   align-items: center;
-  /* justify-content: space-evenly; */
-  max-width: 100%;
+  justify-content: space-between; /* Ensures logo left, nav right */
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1rem 2rem;
+  position: relative;
 }
 
+/* --- LOGO --- */
 .logo-section {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   transition: opacity 0.2s ease;
+  z-index: 102; /* Above overlay */
 }
 
 .logo-section:hover {
@@ -41,14 +43,47 @@
   letter-spacing: 0.05em;
 }
 
+/* --- RIGHT SECTION CONTAINER --- */
 .right-section {
   display: flex;
   align-items: center;
-  margin-left: auto;
-  gap: 2rem;
 }
 
-/* --- NAVIGATION --- */
+/* --- HAMBURGER TOGGLE --- */
+.menu-toggle {
+  display: none; /* Hidden on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 102; /* Ensure it stays clickable above menu */
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #003049;
+  border-radius: 999px;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.3s ease;
+}
+
+/* Toggle Animation */
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* --- NAVIGATION (Desktop) --- */
 .navigation {
   display: flex;
   align-items: center;
@@ -57,18 +92,15 @@
 
 .nav-link {
   text-decoration: none;
-  color: #003049; /* default */
+  color: #003049;
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   letter-spacing: 0.025em;
   position: relative;
-  transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
-.nav-link:hover {
-  color: #56A5C2;
-}
-
+.nav-link:hover,
 .nav-link.active {
   color: #56A5C2;
 }
@@ -77,12 +109,11 @@
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -0.4rem;
+  bottom: -4px;
   left: 0;
   width: 0;
-  height: 3px;
+  height: 2px;
   background: #56A5C2;
-  border-radius: 2px;
   transition: width 0.3s ease;
 }
 
@@ -92,59 +123,10 @@
 
 /* --- DIVIDER --- */
 .nav-divider {
-  width: 1.5px;
-  height: 28px;
+  width: 1px;
+  height: 24px;
   background: #003049;
-}
-
-/* --- USER MENU --- */
-.user-menu {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.user-greeting {
-  color: #003049;
-  font-weight: 500;
-  font-size: 0.9rem;
-}
-
-.dashboard-btn {
-  background: #56A5C2;
-  color: white;
-  border: none;
-  padding: 0.5rem 1.5rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  letter-spacing: 0.025em;
-}
-
-.dashboard-btn:hover {
-  background: #4a8fb0;
-  transform: translateY(-1px);
-}
-
-.logout-btn {
-  background: transparent;
-  color: #003049;
-  border: 1px solid #003049;
-  padding: 0.5rem 1.5rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  letter-spacing: 0.025em;
-}
-
-.logout-btn:hover {
-  background: #003049;
-  color: white;
-  transform: translateY(-1px);
+  opacity: 0.3;
 }
 
 /* --- LOGIN BUTTON --- */
@@ -152,33 +134,108 @@
   background: #003049;
   color: white;
   border: none;
-  padding: 0.5rem 2rem; /* more padding */
-  border-radius: 9999px;
+  padding: 0.6rem 1.8rem;
+  border-radius: 50px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
   letter-spacing: 0.025em;
+  white-space: nowrap;
 }
+
 .login-btn:hover {
-  background: #0e3d50;
-  transform: translateY(-1px);
+  background: #0e3d50; /* Slightly lighter/different shade */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 48, 73, 0.2);
 }
 
-
-
-/* --- RESPONSIVE --- */
-@media (max-width: 768px) {
-  .header-container {
-    flex-wrap: wrap;
-    gap: 1rem;
+/* --- RESPONSIVE STYLES --- */
+@media (max-width: 960px) {
+  /* Show Toggle */
+  .menu-toggle {
+    display: flex;
   }
 
+  /* Mobile Menu Dropdown Style */
   .navigation {
-    gap: 1rem;
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Directly below header */
+    right: 1rem; /* Slight offset from right edge */
+    flex-direction: column;
+    align-items: flex-start; /* Align text left */
+    background: #ffffff;
+    width: 250px; /* Fixed width for the dropdown */
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 48, 73, 0.15);
+    border: 1px solid rgba(0, 48, 73, 0.1);
+    gap: 1.5rem;
+    z-index: 101;
+    /* Animation for appearance */
+    animation: fadeIn 0.2s ease-out forwards;
   }
 
-  .login-btn {
-    padding: 0.6rem 1.25rem;
+  .navigation.open {
+    display: flex;
   }
+
+  /* Stack items nicely */
+  .nav-link {
+    width: 100%;
+    font-size: 1.1rem;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Subtle separator */
+  }
+  
+  .nav-link:last-of-type {
+    border-bottom: none;
+  }
+
+  /* Hide the vertical divider on mobile */
+  .nav-divider {
+    display: none;
+  }
+
+  /* Make button full width in menu */
+  .login-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  
+  /* Optional: Backdrop to dim background */
+  .mobile-overlay {
+    position: fixed;
+    top: var(--header-height, 80px); /* Starts below header */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 48, 73, 0.2); /* Dark tint */
+    z-index: 99;
+    backdrop-filter: blur(2px);
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    padding: 1rem;
+  }
+  
+  .logo-text {
+    font-size: 1.5rem;
+  }
+  
+  /* On very small screens, make menu wider */
+  .navigation {
+    right: 1rem;
+    left: 1rem; /* Span almost full width */
+    width: auto;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
